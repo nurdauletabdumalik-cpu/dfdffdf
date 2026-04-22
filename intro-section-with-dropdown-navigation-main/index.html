@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Responsive Navbar</title>
+  </head>
+
+  <body class="bg-white">
+    <!-- NAVBAR -->
+    <nav class="flex items-center justify-between p-6">
+      <img src="/logo.svg" class="h-6" />
+
+      <!-- DESKTOP MENU -->
+      <div class="hidden md:flex gap-10 items-center">
+        <!-- Features dropdown -->
+        <div class="relative">
+          <button id="featuresBtn" class="font-semibold">Features ⌄</button>
+          <div
+            id="featuresMenu"
+            class="hidden absolute bg-white shadow-lg p-4 rounded-lg mt-2"
+          >
+            <p>Todo List</p>
+            <p>Calendar</p>
+            <p>Reminders</p>
+            <p>Planning</p>
+          </div>
+        </div>
+
+        <!-- Company dropdown -->
+        <div class="relative">
+          <button id="companyBtn" class="font-semibold">Company ⌄</button>
+          <div
+            id="companyMenu"
+            class="hidden absolute bg-white shadow-lg p-4 rounded-lg mt-2"
+          >
+            <p>History</p>
+            <p>Our Team</p>
+            <p>Blog</p>
+          </div>
+        </div>
+
+        <button>Careers</button>
+        <button>About</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="hidden md:flex gap-5 items-center">
+        <button>Login</button>
+        <button class="border px-4 py-2 rounded-lg">Register</button>
+      </div>
+
+      <!-- BURGER -->
+      <button id="burger" class="md:hidden text-3xl">☰</button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div
+      id="mobileMenu"
+      class="hidden flex-col gap-5 p-6 bg-white shadow-lg md:hidden"
+    >
+      <button id="mobileFeaturesBtn">Features ⌄</button>
+      <div id="mobileFeaturesMenu" class="hidden pl-4">
+        <p>Todo List</p>
+        <p>Calendar</p>
+        <p>Reminders</p>
+        <p>Planning</p>
+      </div>
+
+      <button id="mobileCompanyBtn">Company ⌄</button>
+      <div id="mobileCompanyMenu" class="hidden pl-4">
+        <p>History</p>
+        <p>Our Team</p>
+        <p>Blog</p>
+      </div>
+
+      <button>Careers</button>
+      <button>About</button>
+      <button>Login</button>
+      <button class="border p-2 rounded-lg">Register</button>
+    </div>
+
+    <!-- HERO -->
+    <section
+      class="flex flex-col md:flex-row items-center justify-between p-10"
+    >
+      <!-- TEXT -->
+      <div class="max-w-xl">
+        <h1 class="text-4xl md:text-7xl font-bold">
+          Make <br />
+          remote work
+        </h1>
+
+        <p class="mt-6 text-gray-500">
+          Get your team in sync, no matter your location. Streamline processes
+          and boost productivity.
+        </p>
+
+        <button class="bg-black text-white px-6 py-3 mt-6 rounded-lg">
+          Learn more
+        </button>
+      </div>
+
+      <!-- IMAGE -->
+      <img src="/image-hero-desktop.png" class="mt-10 md:mt-0 md:w-[500px]" />
+    </section>
+
+    <!-- CLIENTS -->
+    <div class="flex justify-center gap-6 p-6 flex-wrap">
+      <img src="/client-databiz.svg" class="h-6" />
+      <img src="/client-audiophile.svg" class="h-6" />
+      <img src="/client-meet.svg" class="h-6" />
+      <img src="/client-maker.svg" class="h-6" />
+    </div>
+
+    <!-- JS -->
+    <script>
+      // BURGER MENU
+      const burger = document.getElementById("burger");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      burger.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // DESKTOP DROPDOWN
+      document.getElementById("featuresBtn").onclick = () => {
+        document.getElementById("featuresMenu").classList.toggle("hidden");
+      };
+
+      document.getElementById("companyBtn").onclick = () => {
+        document.getElementById("companyMenu").classList.toggle("hidden");
+      };
+
+      // MOBILE DROPDOWN
+      document.getElementById("mobileFeaturesBtn").onclick = () => {
+        document
+          .getElementById("mobileFeaturesMenu")
+          .classList.toggle("hidden");
+      };
+
+      document.getElementById("mobileCompanyBtn").onclick = () => {
+        document.getElementById("mobileCompanyMenu").classList.toggle("hidden");
+      };
+    </script>
+  </body>
+</html>
+```
